@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Livraria</title>
+    <style>
+        body {
+            background-image: url(https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.10wallpaper.com%2Fwallpaper%2F1920x1200%2F1306%2Fbeautiful_mountain_lake-Nature_Landscape_HD_wallpaper_1920x1200.jpg&f=1&nofb=1&ipt=68285a03469e12636af4498f03e15d6a61e7262ef70e40ebae677989087cd158);
+            font-family: Arial, Helvetica, sans-serif;
+            color: #fffdfd;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .livros {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .livro {
+            background-color: rgb(17, 17, 17);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 200px;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .livro img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .livro h3 {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .livro button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .livro button:hover {
+            background-color: #45a049;
+        }
+
+        .menu {
+            background-color: rgb(0, 0, 0);
+            padding: 5px 0;
+            position: fixed;
+            right: 30px;
+            left: 0px;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .menu ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu a
+         {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .menu a:hover {
+            color:black;
+        }
+
+        .submenu {
+            background-color: rgba(0, 0, 0, 0.671);
+            padding: 5px 0;
+            right: 30px;
+            left: 0px;
+            position: fixed;
+            top: 31px; /* Ajuste o .submenu para ficar logo abaixo do menu principal */
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .submenu ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .submenu a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .submenu a:hover {
+            color: transparent;
+        }
+
+        body {
+            padding-top: 100px;
+        }
+
+          /* 🔶 ADIÇÃO PARA RESPONSIVIDADE 🔶 */
+    @media screen and (max-width: 768px) {
+      .menu ul,
+      .submenu ul {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .livros {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .livro {
+        width: 90%;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      h1, h2 {
+        font-size: 20px;
+      }
+
+      .livro img {
+        height: 200px;
+      }
+
+      .livro h3 {
+        font-size: 16px;
+      }
+
+      .livro button {
+        padding: 8px;
+        font-size: 14px;
+      }
+    }
+    /* 🔶 FIM DAS ALTERAÇÕES 🔶 */
+
+    </style>
+</head>
+<body>
+    <h1>Olá, seja bem-vindo ao nosso site</h1>
+    <h2>Livros disponíveis para compra:</h2>
+
+<nav class="menu">
+    <ul>
+        <li><a href="http://127.0.0.1:5500/index.html">Inicio🏠</a></li>
+        <li><a href="mailto:leonardopenichesantos@gmail.com?subject=&body=Ol%C3%A1%2C%20Tudo%20bem%3F">Contato📧</a></li>
+    </ul>
+ </nav>
+
+    <nav class="submenu">
+    <ul> 
+        <li><a href="http://127.0.0.1:5500/Segunda%20Pagina.Index.html">Ficção</a></li>
+        <li><a href="#">Não-ficção</a></li>
+        <li><a href="#">Infantil</a></li>
+        <li><a href="#">Psicologia</a></li>
+        <li><a href="#">Empreendedorismo</a></li>
+        <li><a href="#">Autoajuda</a></li>
+    </ul>
+</nav>
+
+    <div class="livros">
+        <div class="livro">
+            <img src="https://cdnb.artstation.com/p/assets/images/images/042/013/213/large/felipe-knasel-pereira-capa-pequeno-principe-1.jpg?1633355384" alt="O Pequeno Príncipe">
+            <h3>O Pequeno Príncipe</h3>
+            <button>Comprar</button>
+        </div>
+
+        <div class="livro">
+            <img src="https://m.media-amazon.com/images/I/71sBtM3Yi5L.jpg" alt="O Senhor dos Anéis">
+            <h3>O Senhor dos Anéis</h3>
+            <button>Comprar</button>
+        </div>
+
+        <div class="livro">
+            <img src="https://m.media-amazon.com/images/I/81YOuOGFCJL.jpg" alt="Harry Potter">
+            <h3>Harry Potter</h3>
+            <button>Comprar</button>
+        </div>
+
+        <div class="livro">
+            <img src="https://m.media-amazon.com/images/I/91b0C2YNSrL.jpg" alt="O Hobbit">
+            <h3>O Hobbit</h3>
+            <button>Comprar</button>
+        </div>
+
+        <div class="livro">
+            <img src="https://livrariapublica.com.br/capa/etica-profissional-antonio-lopes-de-sa-pdf-B07R3D677V.webp" alt="Ética Profissional">
+            <h3>Ética Profissional</h3>
+            <button>Comprar</button>
+        </div>
+
+            <div class="livro">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2F1.bp.blogspot.com%2F-aMdgTEsUf_o%2FTq2h31u-3qI%2FAAAAAAAABsg%2F02LbOJUHgtU%2Fs1600%2FShakespeare%252BRomeu.jpg&f=1&nofb=1&ipt=39e69e91ae7758f2a37e61f1704f3c356254771942084b27c1b20652a9246643" alt="Romeu e Julieta">
+            <h3>Romeu e Julieta</h3>
+            <button>Comprar</button>
+        </div>
+
+        <div class="livro">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fhttp2.mlstatic.com%2Flivro-dom-casmurro-machado-de-assis-D_NQ_NP_674684-MLB26877437593_022018-F.jpg&f=1&nofb=1&ipt=ec0d64b5b9b0ea667696de497589a0c09a59943295e0f21bcfc4501d95ab3817" alt="Dom Casmurro">
+            <h3>Dom Casmurro</h3>
+            <button>Comprar</button>
+        </div>
+
+        <div class="livro">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.dilivros.com.br%2Fcapas%2F881%2F9788597002881.jpg&f=1&nofb=1&ipt=a7f134a231553764067e970d7a4ca87c6dae3acc1a73c93b7a1fbc2fb9ce232c" alt="Inovação">
+            <h3>Inovação</h3>
+            <button>Comprar</button>
+        </div>
+
+        <div class="livro">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fhttp2.mlstatic.com%2FD_NQ_NP_862270-MLU70627897704_072023-O.webp&f=1&nofb=1&ipt=03cdc18ebc49f05e0c070d3388082fc58f6eb2e0ab9f75dc743850543224eadb" alt="Aciência de Leonardo Da Vinci">
+            <h3>Aciência de Leonardo Da Vinci</h3>
+            <button>Comprar</button>
+        </div>
+
+        <div class="livro">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fhttp2.mlstatic.com%2FD_NQ_NP_2X_602629-MLB48424576725_122021-F.jpg&f=1&nofb=1&ipt=3ae327925dd80295bd69ec4090c960e2945bd3087f4bfaa3da2ba6bb68ec7915https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fhttp2.mlstatic.com%2FD_NQ_NP_2X_602629-MLB48424576725_122021-F.jpg&f=1&nofb=1&ipt=3ae327925dd80295bd69ec4090c960e2945bd3087f4bfaa3da2ba6bb68ec7915" alt="As 48 Leis do Poder">
+            <h3>As 48 Leis do Poder</h3>
+            <button>Comprar</button>
+        </div>
+
+        <div class="livro">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fmahrte.vtexassets.com%2Farquivos%2Fids%2F157140-800-auto%3Fv%3D638465640403730000%26width%3D800%26height%3Dauto%26aspect%3Dtrue&f=1&nofb=1&ipt=16d1254416dab02a1c9f90bfcbb596dd19ef7e471ef4bde01cb14aa55bd1d28e" alt="Comandos Anfíbios">
+            <h3>Comandos Anfíbios</h3>
+            <button>Comprar</button>
+        </div>
+
+        <div class="livro">
+            <img src="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.artesetextos.com.br%2FImagens%2F2006-2010%2F2010-10.jpg&f=1&nofb=1&ipt=8b1dc7e7b8c2b008ebf8d561ec503df43240e069c5f0172782211bcafa2ec557" alt="Memória de Pitanga">
+            <h3>Memória de Pitanga</h3>
+            <button>Comprar</button>
+        </div>
+
+        <div class="livro">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.reidoslivros.pt%2Fwp-content%2Fuploads%2F2019%2F05%2Fintrodu%25C3%25A7%25C3%25A3o-%25C3%25A0-%25C3%25A9tica-empresarial.jpg&f=1&nofb=1&ipt=cc4f0988fd3bb0d6aa5943166a2caf848f0cdbfa3c643e2eee3f08087207ead6" alt="Ética Empresarial">
+            <h3>Ética Empresarial</h3>
+            <button>Comprar</button>
+        </div>
+
+        <div class="livro">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fhttp2.mlstatic.com%2FD_NQ_NP_2X_898489-MLB25987034842_092017-F.jpg&f=1&nofb=1&ipt=e54079273ba7659d52722a3910b10059d8c9aba413272dcaf1a4542f66917522" alt="lidere sua mente">
+            <h3>Lidere sua mente</h3>
+            <button>Comprar</button>
+        </div>
+
+         <div class="livro">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fmaravilhalivros.f1cdn.com.br%2Fview%2F1080%2F1080%2Ffalse%2Ftrue%2F26479.jpg&f=1&nofb=1&ipt=62f980c660d13d8185869a3ec437486e2869b87fccdfbd4750c4b9d56f591c1f" alt="Vá mais longe">
+            <h3>Vá mais longe</h3>
+            <button>Comprar</button>
+        </div>
+
+        <div class="livro">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fa-static.mlcdn.com.br%2F1500x1500%2Flivro-chapeuzinho-vermelho-e-outros-contos%2Fmagazineluiza%2F211116200%2F7fe897623f249a916240adf5f3694faa.jpg&f=1&nofb=1&ipt=f099dea6b509a466bf0ab08533127fc9c235d7d2dcca338ba03d46677c46a1d4" alt="Chapeuzinho Vermelho">
+            <h3>Chapeuzinho Vermelho</h3>
+            <button>Comprar</button>
+        </div>
+
+         <div class="livro">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fhttp2.mlstatic.com%2FD_NQ_NP_751656-MLB45687084071_042021-F.jpg&f=1&nofb=1&ipt=23dee2d221d14bc508fe653cb0fc0eaca0a4680f7926f5b3aacdd4c7787e4fa0" alt="Sherlock Holmes">
+            <h3>Sherlock Holmes</h3>
+            <button>Comprar</button>
+        </div>
+
+         <div class="livro">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F516iSceZvkL._SY445_SX342_.jpg&f=1&nofb=1&ipt=79b0e4de76c79244f3a79b42cf3e349facc07ddc456a9eea36e40545b2fef243" alt="Pecadores Nas Mãos De Um Deus Irado">
+            <h3>Pecadores Nas Mãos De Um Deus Irado</h3>
+            <button>Comprar</button>
+        </div>
+
+         <div class="livro">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.tcdn.com.br%2Fimg%2Fimg_prod%2F1073155%2Fherois_da_fe_capa_dura_luxo_28761_1_c01fbf597bdfe9ef748e9042354a7b37.jpg&f=1&nofb=1&ipt=5fa5758db426c37a7d565760b299a0f24545fd62fbd643ac49e829079a07d74f" alt="Heróis Da Fé">
+            <h3>Heróis Da Fé</h3>
+            <button>Comprar</button>
+        </div>
+
+        <div class="livro">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F5109YEIX0kL._SL1000_.jpg&f=1&nofb=1&ipt=2d56ed270cf0577c9c0ac0cd2a5a812b96b3dec07115fc3360bb3f3f17462899" alt="Café com Deus">
+            <h3>Café com Deus</h3>
+            <button>Comprar</button>
+        </div>
+        <br>
+        <h3>Entre em Contato com o nosso Email: <span style="color: rgb(87, 190, 238);">leonardopenichesantos@gmail.com</span> para ter mais informações.</h3>
+    </body>
+</html>
